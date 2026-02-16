@@ -1,0 +1,35 @@
+# Copy to terraform.tfvars and adjust. Do not commit terraform.tfvars if it contains secrets.
+
+aws_region  = "us-east-1"
+environment = "openclaw"
+
+# Instance: t4g.small (Graviton, ~$17/mo) or t3.small (x86)
+instance_type       = "t4g.small"
+root_volume_size_gb  = 30
+
+# Bedrock (recommended): IAM-only, no API keys
+use_bedrock    = true
+bedrock_model_id = "anthropic.claude-3-5-sonnet-20241022-v2:0"
+
+# External LLM (OpenAI/Anthropic/DeepSeek) via Secrets Manager
+use_external_llm = false
+
+# Hardened: VPC endpoints + private subnet (adds ~$50/mo)
+create_vpc_endpoints = false
+use_private_subnet   = false
+
+# SSM-only access (no SSH). Keep 127.0.0.1/32 to disable SSH.
+allowed_ssh_cidr = "127.0.0.1/32"
+
+# Audit
+enable_cloudtrail     = true
+enable_flow_logs      = true
+flow_logs_retention_days = 7
+
+# Optional: S3 backend for state (create bucket + DynamoDB table first)
+# backend "s3" {
+#   bucket         = "your-terraform-state-bucket"
+#   key            = "openclaw/terraform.tfstate"
+#   dynamodb_table = "terraform-locks"
+#   region         = "us-east-1"
+# }
